@@ -3,9 +3,19 @@ packages:
 allowBuilds:
   esbuild: true
 overrides:
-  # socket.io-adapter pins ws ~8.18.3 (GHSA memory disclosure + fragment DoS fixed in 8.21.0)
-  'socket.io-adapter>ws': ^8.21.0
+  # socket.io-adapter pins ws ~8.18.3 (memory disclosure and DoS advisories fixed in 8.23.4)
+  'socket.io-adapter>ws': ^8.23.4
   # ajv (via @fastify/ajv-compiler) resolves a fast-uri with host-confusion/SSRF advisories
   'ajv>fast-uri': ^3.1.9
   # minimatch 10.2.6 (via eslint) has a glob-expansion DoS fixed in 11.0.1
   minimatch: ^11.0.1
+  '@isaacs/nonrecursive-glob-match@>=1.0.1 <=1.1.10': ^1.1.11
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  engine.io@<6.6.13: ^6.6.13
+  minimatch@>=11.0.0 <11.0.25: ^11.0.25
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  postcss-selector-parser@>=4.0.0-rc.0 <6.1.6: ^6.1.6
+  semver@>=6.0.0 <6.3.2: ^6.3.2
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  vite@>=4.0.0 <6.4.6: ^6.4.6
+  ws@>=8.0.0 <8.23.4: ^8.23.4
